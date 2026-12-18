@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visualiseur de transformations matricielles</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="matrices.js" defer></script>
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <h1>Visualiseur de transformations matricielles</h1>
+
+    <main>
+        <section class="commandes">
+            <h2>Polygone</h2>
+            <label for="points">Coordonnées (x y, un point par ligne)</label>
+            <textarea id="points" rows="6" spellcheck="false">1 1
+3 1
+2 3</textarea>
+            <p class="aide">Au moins 3 points. Utilisez un point pour les décimales.</p>
+            <button id="creer">Créer le polygone</button>
+
+            <h2>Transformation</h2>
+            <label for="transformation">Type de transformation</label>
+            <select id="transformation">
+                <option value="echelleX">Échelle horizontale</option>
+                <option value="echelleY">Échelle verticale</option>
+                <option value="translation">Translation</option>
+                <option value="symetrieX">Symétrie par rapport à X</option>
+                <option value="symetrieY">Symétrie par rapport à Y</option>
+                <option value="rotation90">Rotation de 90°</option>
+                <option value="rotation180">Rotation de 180°</option>
+                <option value="rotation270">Rotation de 270°</option>
+                <option value="homothetie">Homothétie</option>
+            </select>
+
+            <div id="parametreK">
+                <label for="k">Facteur k</label>
+                <input id="k" type="number" step="any" value="2">
+            </div>
+            <div id="parametresTranslation" hidden>
+                <label for="a">Déplacement horizontal a</label>
+                <input id="a" type="number" step="any" value="3">
+                <label for="b">Déplacement vertical b</label>
+                <input id="b" type="number" step="any" value="-2">
+            </div>
+
+            <button id="appliquer">Appliquer</button>
+            <button id="reinitialiser" class="secondaire">Réinitialiser</button>
+            <p id="erreur" role="alert"></p>
+        </section>
+
+        <section class="visualisation">
+            <h2>Repère cartésien</h2>
+            <canvas id="repere" width="720" height="520">
+                Votre navigateur ne prend pas en charge Canvas.
+            </canvas>
+            <div class="legende">
+                <span class="original">● Polygone original</span>
+                <span class="transforme">● Polygone transformé</span>
+            </div>
+
+            <h2>Résultat</h2>
+            <p id="coordonneesResultat"></p>
+
+            <h2>Matrice composée</h2>
+            <pre id="matrice"></pre>
+
+            <h2>Historique des transformations</h2>
+            <ol id="historique"></ol>
+            <p id="historiqueVide">Aucune transformation appliquée.</p>
+        </section>
+    </main>
+</body>
+</html>

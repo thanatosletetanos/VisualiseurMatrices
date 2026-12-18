@@ -1,0 +1,156 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f0f3f7;
+    color: #233044;
+    margin: 0;
+    padding: 24px;
+}
+
+h1 {
+    text-align: center;
+    font-size: 26px;
+    margin: 0 0 24px;
+}
+
+h2 {
+    font-size: 18px;
+    margin: 22px 0 12px;
+}
+
+h2:first-child {
+    margin-top: 0;
+}
+
+main {
+    display: grid;
+    grid-template-columns: 300px minmax(0, 1fr);
+    gap: 20px;
+    max-width: 1150px;
+    margin: auto;
+    align-items: start;
+}
+
+section {
+    background: white;
+    padding: 20px;
+    border: 1px solid #d6dde5;
+    border-radius: 8px;
+}
+
+label {
+    display: block;
+    margin: 10px 0 6px;
+    font-size: 14px;
+}
+
+textarea, input, select {
+    width: 100%;
+    padding: 9px;
+    border: 1px solid #aeb9c7;
+    border-radius: 4px;
+    font: inherit;
+    background: white;
+}
+
+textarea {
+    resize: vertical;
+}
+
+button {
+    width: 100%;
+    margin-top: 12px;
+    padding: 10px;
+    border: 1px solid #254b9b;
+    border-radius: 4px;
+    background: #254b9b;
+    color: white;
+    font: inherit;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #193972;
+}
+
+button.secondaire {
+    background: white;
+    color: #254b9b;
+}
+
+button.secondaire:hover {
+    background: #e8eef9;
+}
+
+.aide {
+    font-size: 13px;
+    color: #46566a;
+    margin: 6px 0;
+}
+
+#erreur {
+    color: #b91c1c;
+    font-size: 14px;
+    margin-bottom: 0;
+}
+
+canvas {
+    width: 100%;
+    height: auto;
+    display: block;
+    background: white;
+    border: 1px solid #d6dde5;
+}
+
+.legende {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 18px;
+    margin-top: 12px;
+    font-size: 14px;
+}
+
+.original {
+    color: #2563eb;
+}
+
+.transforme {
+    color: #c65a14;
+}
+
+#coordonneesResultat {
+    overflow-wrap: anywhere;
+}
+
+pre {
+    background: #f0f3f7;
+    border-radius: 4px;
+    padding: 12px;
+    overflow: auto;
+}
+
+ol {
+    padding-left: 24px;
+}
+
+li {
+    margin-bottom: 6px;
+}
+
+[hidden] {
+    display: none;
+}
+
+@media (max-width: 780px) {
+    body {
+        padding: 12px;
+    }
+
+    main {
+        grid-template-columns: 1fr;
+    }
+}
